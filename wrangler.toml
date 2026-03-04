@@ -1,0 +1,16 @@
+name = "ouchi-zaiko"
+main = ".open-next/worker.js"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".open-next/assets"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ouchi-zaiko-db"
+database_id = "c8a6e992-e8ed-49e2-beb8-26e3c59e193a"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "cf5b9ab5b58643439db1819a61362a96"
