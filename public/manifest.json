@@ -1,6 +1,6 @@
 {
     "name": "おうちで在庫くん",
-    "short_name": "在庫くん",
+    "short_name": "在庫くんC",
     "start_url": "/",
     "display": "standalone",
     "orientation": "portrait",

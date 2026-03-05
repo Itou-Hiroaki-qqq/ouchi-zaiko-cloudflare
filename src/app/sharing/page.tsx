@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useAuth } from "../../context/AuthContext";
 import { useSharedUsers } from "../../hooks/useSharedUsers";
 import { AuthRequired } from "@/components/AuthRequired";
 
 export default function SharingPage() {
+  const router = useRouter();
   const { homeId, user, loading: authLoading, refreshHomeId } = useAuth();
   const { sharedUsers, loading: sharedLoading, addSharedUser, removeSharedUser } = useSharedUsers();
 
@@ -35,7 +37,7 @@ export default function SharingPage() {
         return;
       }
       await refreshHomeId();
-      showInfo("新しいおうちを作成しました。");
+      router.push("/");
     } catch (err) {
       console.error(err);
       showError("おうちの作成に失敗しました");
