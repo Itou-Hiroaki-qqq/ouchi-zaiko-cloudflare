@@ -2,11 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 
 export default function LoginPage() {
-  const router = useRouter();
   const { refreshUser } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -32,10 +30,10 @@ export default function LoginPage() {
         return;
       }
       await refreshUser();
-      router.push("/");
+      window.location.href = "/";
+      return; // ナビゲーション中は loading を解除しない
     } catch {
       setError("通信エラーが発生しました");
-    } finally {
       setLoading(false);
     }
   };

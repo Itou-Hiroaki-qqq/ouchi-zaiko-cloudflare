@@ -8,7 +8,7 @@
 - **デプロイ**: Cloudflare Workers (`@opennextjs/cloudflare` + wrangler v4)
 - **DB**: Cloudflare D1 (SQLite)
 - **KV**: Cloudflare KV
-- **認証**: Firebase Auth
+- **認証**: JWT自前実装（PBKDF2 + HMAC-SHA256）
 - **スタイル**: Tailwind CSS v4 + DaisyUI 5
 
 ---

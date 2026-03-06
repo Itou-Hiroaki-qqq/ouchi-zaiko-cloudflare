@@ -2,11 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 
 export default function RegisterPage() {
-  const router = useRouter();
   const { refreshUser } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -42,10 +40,10 @@ export default function RegisterPage() {
         return;
       }
       await refreshUser();
-      router.push("/");
+      window.location.href = "/";
+      return;
     } catch {
       setError("通信エラーが発生しました");
-    } finally {
       setLoading(false);
     }
   };

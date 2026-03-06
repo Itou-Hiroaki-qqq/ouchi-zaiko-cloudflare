@@ -8,13 +8,15 @@ export const useItems = (genreId: string | null) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchItems = useCallback(async () => {
+  const fetchItems = useCallback(async (silent = false) => {
     if (!genreId) {
       setItems([]);
       setLoading(false);
       return;
     }
-    setLoading(true);
+    if (!silent) {
+      setLoading(true);
+    }
     setError(null);
     try {
       const res = await fetch(`/api/items?genreId=${genreId}`);
@@ -59,7 +61,7 @@ export const useItems = (genreId: string | null) => {
       const d = await res.json() as { error?: string };
       throw new Error(d.error ?? "商品の更新に失敗しました");
     }
-    await fetchItems();
+    await fetchItems(true);
   };
 
   const deleteItem = async (id: string) => {
