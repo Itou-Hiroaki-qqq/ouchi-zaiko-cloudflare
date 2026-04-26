@@ -8,6 +8,37 @@ import Link from "next/link";
 import { AuthRequired } from "@/components/AuthRequired";
 import type { Item } from "../types";
 
+// 不足量（standard_quantity - quantity）。定数未設定 or 数量 >= 定数 のときは null。
+const getShortage = (item: Item): number | null => {
+  const std = item.standard_quantity;
+  if (std === null || std === undefined) return null;
+  const qty = item.quantity ?? 0;
+  if (qty >= std) return null;
+  return std - qty;
+};
+
+// 0: 不足あり / 1: 在庫切れ（qty=0 かつ不足計算不可） / 2: 通常
+const getTier = (item: Item): 0 | 1 | 2 => {
+  if (getShortage(item) !== null) return 0;
+  if ((item.quantity ?? 0) === 0) return 1;
+  return 2;
+};
+
+const compareItems = (a: Item, b: Item): number => {
+  const tierA = getTier(a);
+  const tierB = getTier(b);
+  if (tierA !== tierB) return tierA - tierB;
+
+  if (tierA === 0) {
+    const sA = getShortage(a) as number;
+    const sB = getShortage(b) as number;
+    if (sA !== sB) return sB - sA; // 不足量降順
+  } else if (tierA === 2) {
+    if (a.quantity !== b.quantity) return a.quantity - b.quantity; // 数量昇順
+  }
+  return a.sort_order - b.sort_order;
+};
+
 export default function HomePage() {
   const { homeId, loading: authLoading, user } = useAuth();
 
@@ -42,12 +73,7 @@ export default function HomePage() {
     if (!sortInitializedRef.current) {
       // ジャンル切替・初回ロード時のみソート
       sortInitializedRef.current = true;
-      setSortedItems(
-        [...items].sort((a, b) => {
-          if (a.quantity !== b.quantity) return a.quantity - b.quantity;
-          return a.sort_order - b.sort_order;
-        })
-      );
+      setSortedItems([...items].sort(compareItems));
       return;
     }
 
@@ -60,12 +86,9 @@ export default function HomePage() {
 
       if (hasNewItems || hasRemovedItems) {
         // アイテムの追加・削除時はソートし直す
-        return [...items].sort((a, b) => {
-          if (a.quantity !== b.quantity) return a.quantity - b.quantity;
-          return a.sort_order - b.sort_order;
-        });
+        return [...items].sort(compareItems);
       }
-      // 数量変更のみ → 順序を変えずに値だけ更新
+      // 数量・定数変更のみ → 順序を変えずに値だけ更新
       return prevSorted.map((sorted) => {
         const updated = items.find((i) => i.id === sorted.id);
         return updated
