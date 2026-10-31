@@ -43,6 +43,6 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     // 静的ファイル・アイコン・manifest を除く全パスに適用
-    "/((?!_next/static|_next/image|favicon.ico|icons|manifest.json|sw.js).*)",
+    "/((?!_next/static|_next/image|favicon.ico|robots.txt|icons|manifest.json|sw.js).*)",
   ],
 };
